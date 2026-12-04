@@ -188,19 +188,27 @@ class FoodSelectView(discord.ui.View):
             "eat_", ""
         )
 
-        # 1. 🥩 怪しい肉をあげたときの実績チェック
+        # 1. 🥩 怪しい肉をあげたときのリアクションと実績チェック
         if food_name == "怪しい肉":
-            reaction_msg = f"怪しんでいる……！\n「……？」"
-            color = discord.Color.purple()
-
-            meat_ach_id = f"meat_{ach_base_id}"
-            if meat_ach_id in achievement.ACHIEVEMENTS:
-                try:
-                    await achievement.check_and_unlock_achievement(
-                        interaction, meat_ach_id
-                    )
-                except Exception as e:
-                    print(f"[実績解除エラー - 怪しい肉] {e}")
+            if taste == "like":
+                reaction_msg = f"大喜びしている！✨\n「わーい！ {food_name} 大好き！」"
+                color = discord.Color.pink()
+                if ach_base_id and f"eatlike_{ach_base_id}" in achievement.ACHIEVEMENTS:
+                    try:
+                        await achievement.check_and_unlock_achievement(interaction, f"eatlike_{ach_base_id}")
+                    except Exception as e:
+                        print(f"[実績解除エラー - 怪しい肉/好き] {e}")
+            elif taste == "dislike":
+                reaction_msg = f"微妙な表情。\n「……」"
+                color = discord.Color.dark_gray()
+                if ach_base_id and f"eat_{ach_base_id}" in achievement.ACHIEVEMENTS:
+                    try:
+                        await achievement.check_and_unlock_achievement(interaction, f"eat_{ach_base_id}")
+                    except Exception as e:
+                        print(f"[実績解除エラー - 怪しい肉/嫌い] {e}")
+            else:
+                reaction_msg = "怪しんでいる……！\n「……？」"
+                color = discord.Color.purple()
 
         # 2. ❤️ 好きなものをあげたときの実績チェック
         elif taste == "like":
