@@ -403,8 +403,10 @@ class Character:
 
             # 💖 10. 敵全体を魅了（charm_all）
             elif self.skill_type == "charm_all":
+                charm_turns = int(self.skill_pow) if isinstance(self.skill_pow, (int, float)) else 3
+                charm_turns = max(1, charm_turns)
                 charmed_names = []
-                
+
                 # 敵チームの生存者全員に対して魅了判定
                 if all_states:
                     for unit, state in all_states.items():
@@ -412,11 +414,11 @@ class Character:
                         if unit not in party and unit.hp > 0:
                             # 性別チェック（ALL、またはターゲットの性別が一致する場合）
                             if self.charm_target == "ALL" or unit.gender == self.charm_target:
-                                state["charm"] = 3
+                                state["charm"] = charm_turns
                                 charmed_names.append(unit.name)
 
                 if charmed_names:
-                    return f"💖 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ **{', '.join(charmed_names)}** は魅了されて **3ターン行動不能** になった！"
+                    return f"💖 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ **{', '.join(charmed_names)}** は魅了されて **{charm_turns}ターン行動不能** になった！"
                 return f"💖 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ しかし誰も魅了されなかった……"
                 
 
@@ -501,12 +503,15 @@ class Character:
                     target_state["stun"] = 2
                 return f"🌀 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ **{target.name}** は動揺して **2ターン行動不能** になった！"
 
-            # 6. チャーム（魅了）
+           # 6. チャーム（魅了）
             elif self.skill_type == "charm":
+                charm_turns = int(self.skill_pow) if isinstance(self.skill_pow, (int, float)) else 3
+                charm_turns = max(1, charm_turns)
+
                 if self.charm_target == "ALL" or target.gender == self.charm_target:
                     if target_state is not None:
-                        target_state["charm"] = 3
-                    return f"💖 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ **{target.name}** は魅了されて **3ターン行動不能** になった！"
+                        target_state["charm"] = charm_turns
+                    return f"💖 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ **{target.name}** は魅了されて **{charm_turns}ターン行動不能** になった！"
                 else:
                     return f"💖 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ しかし **{target.name}** には効かなかった！"
 
