@@ -11,19 +11,19 @@ CHARACTER_DATA = {
 # --- ステータス・成長 ---
 "level": 1,
 "exp": 0,
-"hp":               # [数値] 現在のHP
-"max_hp":           # [数値] 最大HP
-"atk":              # [数値] 攻撃力
-"spd":              # [数値] 素早さ（行動順）
-"rec":              # [数値] 回復力（回復スキル等の効果量）
+"hp": 100,              # [数値] 現在のHP
+"max_hp": 100,          # [数値] 最大HP
+"atk": 30,             # [数値] 攻撃力
+"spd": 11,             # [数値] 素早さ（行動順）
+"rec": 18,             # [数値] 回復力（回復スキル等の効果量）
 
 # --- スキル関連 ---
 "skill_name": "たんてーさんの素晴らし〜い推理を耳かっぽじって聞くのだよ！",       # [文字列] スキル名
-"skill_type": "",       # （"physical", "heal_all", "stun", "charm", "buff_all_atk", など）
-"skill_pow":        # [数値] スキル威力・倍率
-"skill_trigger": "",    # [文字列] 発動条件（例: "interval_3" = 3ターン毎）※一部キャラのみ
-"skill_rate":        # [数値] 発動成功率(%)（例: 95 = 95%）※一部キャラのみ
-"charm_target": "",     # [文字列] 魅了スキルの対象性別 ※一部キャラのみ
+"skill_type": "atract_all",       # （"physical", "heal_all", "stun", "charm", "buff_all_atk", など）
+# "skill_pow":        # [数値] スキル威力・倍率
+"skill_trigger": "chance",    # [文字列] 発動条件（例: "interval_3" = 3ターン毎）※一部キャラのみ
+"skill_rate": 76,       # [数値] 発動成功率(%)（例: 95 = 95%）※一部キャラのみ
+
 
 # --- 装備関連 ---
 "best_equip": "虫眼鏡",       # [文字列] 相性の良いモチーフ装備名
