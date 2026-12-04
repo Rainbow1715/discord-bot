@@ -581,6 +581,23 @@ class Character:
                 actual_healed = self.hp - old_hp
                 
                 return f"💚 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ 自分のHPを **{actual_healed}** 回復した！（残HP: {self.hp}/{self.max_hp}）"
+
+            # ⚔️ 対象にATKの指定倍率で攻撃 (scaled_attack)
+            elif self.skill_type == "scaled_attack":
+                raw_mult = self.atk_multiplier
+                if raw_mult is None:
+                    raw_mult = self.skill_pow if isinstance(self.skill_pow, (int, float)) else 1.0
+                multiplier = float(raw_mult)
+
+                raw_dmg = int(current_atk * multiplier)
+                defense_val = getattr(target, "defense", 0)
+                dmg = max(1, raw_dmg - defense_val)
+                target.hp = max(0, target.hp - dmg)
+
+                return (
+                    f"{type_icon} {self.icon} **{self.name}** のスキル【{self.skill_name}】！\n"
+                    f"**{target.name}** にATKの **{multiplier:g}** 倍で **{dmg}** ダメージ！"
+                )
                 
             # 9. その他のデフォルトスキル
             else:
@@ -713,6 +730,7 @@ async def execute_battle(interaction: discord.Interaction, is_event: bool = Fals
                 "heal_ratio": candidate.get("heal_ratio"),
                 "execute_rate": candidate.get("execute_rate"),
                 "execute_count": candidate.get("execute_count"),
+                "atk_multiplier": candidate.get("atk_multiplier"),
             }
             enemies.append(Character(boss_data, is_boss=True))
 
