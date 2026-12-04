@@ -151,7 +151,7 @@ EVENT_BOSS_MASTER = {
 }
 
 EVENT_CONFIG = {
-    "name": "【11月イベント】なんだこいつら！",
+    "name": "【12月イベント】マジでなんなんだこいつら",
     "single_mode": {
         "title": "【単体】vs何が出るかな♪ 何が出るかな♪",
         "candidates": ["boss_hatimitu", "boss_sinmeititi", "boss_kiiro", "boss_akakamiozi", "boss_BC", "boss_RC"],
@@ -173,7 +173,7 @@ EVENT_CONFIG = {
         "reward_exp": (2500, 3200),
     },
     "multi_mode": {
-        "title": "【狂乱】なんだこいつら！",
+        "title": "【狂乱】なんなんだこいつら",
         "candidates": ["boss_hatimitu", "boss_sinmeititi", "boss_kiiro", "boss_akakamiozi", "boss_BC", "boss_RC"],
         "max_spawn": 3,
         "boss_level": 50,
@@ -227,6 +227,7 @@ class Character:
         self.heal_ratio = data_dict.get("heal_ratio") if "heal_ratio" in data_dict else master_data.get("heal_ratio")
         self.execute_rate = data_dict.get("execute_rate") if "execute_rate" in data_dict else master_data.get("execute_rate")
         self.execute_count = data_dict.get("execute_count") if "execute_count" in data_dict else master_data.get("execute_count")
+        self.atk_multiplier = data_dict.get("atk_multiplier") if "atk_multiplier" in data_dict else master_data.get("atk_multiplier")
         
         self.is_boss = is_boss
         self.buffs = []
