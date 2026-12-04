@@ -177,6 +177,16 @@ ACHIEVEMENTS = {
         "desc": "サラ レオ ロイ を編成してバトルに勝利する",
         "reward_rainbow": 500,
     },
+    "win_nisitani_retya": {
+        "title": "😰 あ、ども(笑)",
+        "desc": "西谷 れーちゃん を編成してバトルに勝利する",
+        "reward_rainbow": 500,
+    },
+    "win_rindouren_tasseru": {
+        "title": "😶 ん",
+        "desc": "竜胆廉　サラ(もしくは レオン・ラッセル) を編成してバトルに勝利する",
+        "reward_rainbow": 500,
+    },
     # 👤 特定キャラ入手実績
     "get_kami": {
         "title": "❔ なんで？",
@@ -216,6 +226,11 @@ ACHIEVEMENTS = {
     "get_halloween_rindouren": {
         "title": "🎃 お菓子ちょ〜だ〜い",
         "desc": "竜胆廉(ハロウィン) を獲得する",
+        "reward_rainbow": 200,
+    },
+    "get_christmas_siera": {
+        "title": "🎄 プレゼントは俺です。……嘘です、冗談だってば",
+        "desc": "竹村しえら(クリスマス) を獲得する",
         "reward_rainbow": 200,
     },
     # 💔 敗北系実績
