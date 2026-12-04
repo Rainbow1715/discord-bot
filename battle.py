@@ -186,6 +186,7 @@ EVENT_CONFIG = {
 }
 
 
+
 def create_smooth_bar(ratio: float, length: int = 10) -> str:
     ratio = max(0.0, min(1.0, ratio))
     filled_length = int(length * ratio)
@@ -272,6 +273,25 @@ class Character:
                 healed = self.hp - old_hp
                 return f"💚 **{self.name}** は装備効果で HP が **{healed}** 回復した！\n"
         return ""
+
+    def check_revive_on_lethal(self) -> str:
+        """HPが0以下になったとき、revive_on_lethal なら確率で踏みとどまり回復する"""
+        if self.skill_type != "revive_on_lethal" or self.hp > 0:
+            return ""
+
+        rate = self.skill_rate if isinstance(self.skill_rate, (int, float)) else 0
+        if random.randint(1, 100) > rate:
+            return ""
+
+        if self.heal_ratio is not None:
+            heal_val = max(1, int(self.max_hp * float(self.heal_ratio)))
+        elif self.heal_amount is not None:
+            heal_val = max(1, int(self.heal_amount))
+        else:
+            heal_val = max(1, int(self.max_hp / 3))
+
+        self.hp = min(self.max_hp, heal_val)
+        return f"\n✨ {self.icon} **{self.name}** のスキル【{self.skill_name}】発動！ 倒れそうになったが踏ん張ってHPを **{heal_val}** 回復した！"
 
     def get_effective_atk(self) -> int:
         # 1. キャラ自身の基本攻撃力
