@@ -228,6 +228,7 @@ class Character:
         self.execute_rate = data_dict.get("execute_rate") if "execute_rate" in data_dict else master_data.get("execute_rate")
         self.execute_count = data_dict.get("execute_count") if "execute_count" in data_dict else master_data.get("execute_count")
         self.atk_multiplier = data_dict.get("atk_multiplier") if "atk_multiplier" in data_dict else master_data.get("atk_multiplier")
+        self.atk_target = data_dict.get("atk_target") if "atk_target" in data_dict else master_data.get("atk_target")
         
         self.is_boss = is_boss
         self.buffs = []
@@ -731,6 +732,7 @@ async def execute_battle(interaction: discord.Interaction, is_event: bool = Fals
                 "execute_rate": candidate.get("execute_rate"),
                 "execute_count": candidate.get("execute_count"),
                 "atk_multiplier": candidate.get("atk_multiplier"),
+                "atk_target": candidate.get("atk_target"),
             }
             enemies.append(Character(boss_data, is_boss=True))
 
