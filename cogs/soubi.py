@@ -29,8 +29,8 @@ def get_equip_display(character_data: dict) -> str:
     return current_equip
 
 # ⚔️ 装備のピックアップ設定
-NEW_PICKUP_EQUIPMENTS = ["クソデカ十字架", "Branchの上着"]    # 新しく実装された装備
-BIRTHDAY_PICKUP_EQUIPMENTS = ["ハリセン"] # 誕生月などのピックアップ装備
+NEW_PICKUP_EQUIPMENTS = ["虫眼鏡", "ヘッドセット", "赤サンタの帽子"]    # 新しく実装された装備
+BIRTHDAY_PICKUP_EQUIPMENTS = [] # 誕生月などのピックアップ装備
 EQUIP_PICKUP_BOOST_RATE = 0.50              # ピックアップ全体の補正率
 EQUIP_BIRTHDAY_PICKUP_BOOST_RATE = 0.60     # 誕生月ピックアップ全体の補正率
 
@@ -58,9 +58,12 @@ EQUIPMENT_MASTER = {
     "大きなハサミ": {"icon": "", "rarity": 4, "atk": 60, "description": "このハサミで切られても血は出ない"},
     "狐柄の毛布": {"icon": "", "rarity": 4, "def": 0.20, "description": "何回も洗濯したから少しボロボロ"},
     "牛のぬいぐるみ": {"icon": "", "rarity": 4, "atk": 0.20, "description": "ボコボコにする？"},
-    "カボチャのバケツ": {"icon": "", "rarity": 4, "p_hp": 120, "description": "バケツいっぱいにお菓子をもらったら、きっと幸せだね"},
+    "カボチャのバケツ": {"icon": "", "rarity": 5, "p_hp": 120, "description": "バケツいっぱいにお菓子をもらったら、きっと幸せだね"},
     "クソデカ十字架": {"icon": "", "rarity": 3, "atk": 0.60, "description": "ぶん回す"},
     "Branchの上着": {"icon": "", "rarity": 3, "p_hp": 84, "description": "え？ お前それ盗って行ったの？ ないわー"},
+    "虫眼鏡": {"icon": "", "rarity": 4, "atk": 1.2, "description": "この虫眼鏡に太陽の光を集めて燃やします"},
+    "ヘッドセット": {"icon": "", "rarity": 3, "p_hp": 25, "description": "ゲームするのに最適"},
+    "赤サンタの帽子": {"icon": "", "rarity": 5, "p_hp": 125, "description": "サンタっていないよ"},
 }
 
 
