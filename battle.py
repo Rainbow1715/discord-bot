@@ -906,7 +906,12 @@ async def execute_battle(interaction: discord.Interaction, is_event: bool = Fals
                     alive_enemies = [e for e in enemies if e.hp > 0]
                     target_enemy = p.select_target(alive_enemies)
                     t_state = states.get(target_enemy) if target_enemy else None
-                    turn_log += p.action(target_enemy, party, turn, t_state, states) + "\n"
+                    turn_log += p.action(target_enemy, party, turn, t_state, states) + 
+                    
+                    for unit in party + enemies:
+                        revive_msg = unit.check_revive_on_lethal()
+                        if revive_msg:
+                            turn_log += revive_msg + "\n"
 
         # 2. 敵のターン
         for enemy in enemies:
@@ -928,7 +933,12 @@ async def execute_battle(interaction: discord.Interaction, is_event: bool = Fals
                     if alive_party:
                         target_player = enemy.select_target(alive_party)
                         t_state = states.get(target_player) if target_player else None
-                        turn_log += enemy.action(target_player, enemies, turn, t_state, states) + "\n"
+                        turn_log += enemy.action(target_player, enemies, turn, t_state, states) + 
+                        
+                        for unit in party + enemies:
+                            revive_msg = unit.check_revive_on_lethal()
+                            if revive_msg:
+                                turn_log += revive_msg + "\n"
 
         # バフ減衰処理
         all_units = party + enemies
