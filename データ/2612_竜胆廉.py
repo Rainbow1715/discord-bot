@@ -19,10 +19,10 @@ CHARACTER_DATA = {
 
 # --- スキル関連 ---
 "skill_name": "ホテル行かん？",       # [文字列] スキル名
-"skill_type": "",       # （"physical", "heal_all", "stun", "charm", "buff_all_atk", など）
-"skill_pow":        # [数値] スキル威力・倍率
-"skill_trigger": "",    # [文字列] 発動条件（例: "interval_3" = 3ターン毎）※一部キャラのみ
-"skill_rate":        # [数値] 発動成功率(%)（例: 95 = 95%）※一部キャラのみ
+"skill_type": "charm",       # （"physical", "heal_all", "stun", "charm", "buff_all_atk", など）
+"skill_pow": 1,       # [数値] スキル威力・倍率
+"skill_trigger": "chance",    # [文字列] 発動条件（例: "interval_3" = 3ターン毎）※一部キャラのみ
+"skill_rate": 86,       # [数値] 発動成功率(%)（例: 95 = 95%）※一部キャラのみ
 "charm_target": "女",     # [文字列] 魅了スキルの対象性別 ※一部キャラのみ
 
 # --- 装備関連 ---
