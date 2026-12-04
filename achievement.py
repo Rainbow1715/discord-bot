@@ -837,7 +837,87 @@ ACHIEVEMENTS = {
         "desc": "Root Coral に適正装備を装着させる",
         "reward_rainbow": 500,
     },
-    
+
+    "eat_mukuro": {
+        "title": "🍽️ ムクロの嫌いなもの",
+        "desc": "ムクロ に嫌いなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "eatlike_mukuro": {
+        "title": "🍽️ ムクロの好きなもの",
+        "desc": "ムクロ に好きなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "equip_best_mukuro": {
+        "title": "✨ これだよこれ！（ムクロ）",
+        "desc": "ムクロ に適正装備を装着させる",
+        "reward_rainbow": 500,
+    },
+
+    "eat_rindouren": {
+        "title": "🍽️ 竜胆廉の嫌いなもの",
+        "desc": "竜胆廉 に嫌いなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "eatlike_rindouren": {
+        "title": "🍽️ 竜胆廉の好きなもの",
+        "desc": "竜胆廉 に好きなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "equip_best_rindouren": {
+        "title": "✨ これだよこれ！（竜胆廉）",
+        "desc": "Root Coral に適正装備を装着させる",
+        "reward_rainbow": 500,
+    },
+
+    "eat_nisitani": {
+        "title": "🍽️ 西谷さんの嫌いなもの",
+        "desc": "西谷さん に嫌いなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "eatlike_nisitani": {
+        "title": "🍽️ 西谷さんの好きなもの",
+        "desc": "西谷さん に好きなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "equip_best_nisitani": {
+        "title": "✨ これだよこれ！（西谷さん）",
+        "desc": "西谷さん に適正装備を装着させる",
+        "reward_rainbow": 500,
+    },
+
+    "eat_oumiryou": {
+        "title": "🍽️ 青海亮の嫌いなもの",
+        "desc": "青海亮 に嫌いなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "eatlike_oumiryou": {
+        "title": "🍽️ 青海亮の好きなもの",
+        "desc": "青海亮 に好きなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "equip_best_oumiryou": {
+        "title": "✨ これだよこれ！（青海亮）",
+        "desc": "青海亮 に適正装備を装着させる",
+        "reward_rainbow": 500,
+    },
+
+    "eat_Csiera": {
+        "title": "🍽️ 竹村しえら(クリスマス)の嫌いなもの",
+        "desc": "竹村しえら(クリスマス) に嫌いなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "eatlike_Csiera": {
+        "title": "🍽️ 竹村しえら(クリスマス)の好きなもの",
+        "desc": "竹村しえら(クリスマス) に好きなものを食べさせた",
+        "reward_rainbow": 100,
+    },
+    "equip_best_Csiera": {
+        "title": "✨ これだよこれ！（竹村しえら(クリスマス)）",
+        "desc": "竹村しえら(クリスマス) に適正装備を装着させる",
+        "reward_rainbow": 500,
+    },
+
     # 怪しい肉
     "meat_akakun": {
         "title": "🍖 赤くんになんか食べさせた",
