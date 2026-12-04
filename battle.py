@@ -154,7 +154,7 @@ EVENT_CONFIG = {
     "name": "【12月イベント】マジでなんなんだこいつら",
     "single_mode": {
         "title": "【単体】vs何が出るかな♪ 何が出るかな♪",
-        "candidates": ["boss_hatimitu", "boss_sinmeititi", "boss_kiiro", "boss_akakamiozi", "boss_BC", "boss_RC"],
+        "candidates": ["boss_kiiro",],
         "boss_level": 50,
         "hp_multiplier": 3.0,
         "atk_multiplier": 1.0,
@@ -174,7 +174,7 @@ EVENT_CONFIG = {
     },
     "multi_mode": {
         "title": "【狂乱】なんなんだこいつら",
-        "candidates": ["boss_hatimitu", "boss_sinmeititi", "boss_kiiro", "boss_akakamiozi", "boss_BC", "boss_RC"],
+        "candidates": ["boss_kiiro",],
         "max_spawn": 3,
         "boss_level": 50,
         "hp_multiplier": 2.5,
