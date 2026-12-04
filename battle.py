@@ -181,7 +181,7 @@ EVENT_CONFIG = {
     },
     "single100_mode": {
         "title": "【単体】討伐しようね",
-        "candidates": ["chiristmas"],
+        "candidates": ["boss_chiristmas"],
         "boss_level": 100,
         "hp_multiplier": 3.0,
         "atk_multiplier": 1.0,
