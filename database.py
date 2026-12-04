@@ -315,6 +315,7 @@ GACHA_POOL = [
         "skill_type": "charm",
         "charm_target": "女",
         "skill_trigger": "interval_3",
+        "skill_pow": 3,
         "skill_rate": 95,
         "element": "赤",
         "role": "サポーター",
