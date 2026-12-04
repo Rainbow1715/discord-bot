@@ -651,6 +651,9 @@ FOOD_ITEMS = {
     "にぼし": {"icon": ""},
     "虹色わたあめ": {"icon": ""},
     "アイスコーヒー": {"icon": ""},
+    "ピンクの砂糖ネズミ": {"icon": ""},
+    "クッキーと牛乳": {"icon": ""},
+    "にんじん": {"icon": ""},
 }
 
 def get_required_affection_exp(level):
