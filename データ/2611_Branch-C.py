@@ -20,7 +20,7 @@ CHARACTER_DATA = {
 # --- スキル関連 ---
 "skill_name": "お前も俺を崇め讃えませんかァ？",       # [文字列] スキル名
 "skill_type": "charm_all",       # （"physical", "heal_all", "stun", "charm", "buff_all_atk", など）
-# "skill_pow": 
+"skill_pow": 3,
 "skill_trigger": "chance",    # [文字列] 発動条件（例: "interval_3" = 3ターン毎）※一部キャラのみ
 "skill_rate": 70,       # [数値] 発動成功率(%)（例: 95 = 95%）※一部キャラのみ
 "charm_target": "ALL",     # [文字列] 魅了スキルの対象性別 ※一部キャラのみ
