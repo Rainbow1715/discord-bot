@@ -1230,7 +1230,8 @@ async def check_boss_kill_achievements(
         "赤髪のおじさん": "kill_akaozi",
         "赤くん(反転)": "kill_HTakakun",
         "珊瑚くん(反転)": "kill_HTsango",
-
+        "クリスマスプレゼント": "kill_chiristmas",
+        
     }
 
     for boss_name, ach_id in boss_mapping.items():
@@ -1327,6 +1328,8 @@ async def check_character_achievements(
         "彼方(ハロウィン)": "get_halloween_kanata",
         "日暮考(仮面ライダーパロ)": "get_rider_higurekou",
         "竜胆廉(ハロウィン)": "get_halloween_rindouren",
+        "竹村しえら(クリスマス)": "get_christmas_siera",
+
     }
 
     for name, ach_id in mapping.items():
