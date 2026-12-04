@@ -229,7 +229,9 @@ class Character:
         self.execute_count = data_dict.get("execute_count") if "execute_count" in data_dict else master_data.get("execute_count")
         self.atk_multiplier = data_dict.get("atk_multiplier") if "atk_multiplier" in data_dict else master_data.get("atk_multiplier")
         self.atk_target = data_dict.get("atk_target") if "atk_target" in data_dict else master_data.get("atk_target")
-        
+        self.heal_ratio = data_dict.get("heal_ratio") if "heal_ratio" in data_dict else master_data.get("heal_ratio")
+        self.heal_amount = data_dict.get("heal_amount") if "heal_amount" in data_dict else master_data.get("heal_amount")
+
         self.is_boss = is_boss
         self.buffs = []
 
