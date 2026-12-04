@@ -590,14 +590,70 @@ class Character:
                     raw_mult = self.skill_pow if isinstance(self.skill_pow, (int, float)) else 1.0
                 multiplier = float(raw_mult)
 
+                alive_enemies = []
+                if all_states:
+                    alive_enemies = [
+                        unit for unit in all_states.keys()
+                        if unit not in party and unit.hp > 0
+                    ]
+
+                # 範囲指定（敵全体）の場合
+                if self.atk_target in ["ALL", "全体"]:
+                    if not alive_enemies:
+                        return f"💨 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ 攻撃できる敵がいなくて不発に終わった……"
+
+                    hit_logs = []
+                    for enemy_unit in alive_enemies:
+                        raw_dmg = int(current_atk * multiplier)
+                        defense_val = getattr(enemy_unit, "defense", 0)
+                        dmg = max(1, raw_dmg - defense_val)
+                        enemy_unit.hp = max(0, enemy_unit.hp - dmg)
+                        hit_logs.append(f"**{enemy_unit.name}** に **{dmg}** ダメージ")
+
+                    return (
+                        f"{type_icon} {self.icon} **{self.name}** のスキル【{self.skill_name}】！\n"
+                        f"敵全体にATKの **{multiplier:g}** 倍攻撃！（{' / '.join(hit_logs)}）"
+                    )
+
+                # 名前 / 性別 / 属性 / 攻撃タイプ / 大人・子供 での狙い撃ち
+                if self.atk_target:
+                    def _matches_target(u):
+                        u_raw = getattr(u, "raw_name", u.name)
+                        if self.atk_target in [u.name, u_raw]:
+                            return True
+                        if self.atk_target == getattr(u, "gender", None):
+                            return True
+                        if self.atk_target == getattr(u, "element", None):
+                            return True
+                        if self.atk_target == getattr(u, "atk_type", None):
+                            return True
+                        if self.atk_target == "大人":
+                            return is_adult(u_raw)
+                        if self.atk_target == "子供":
+                            return is_child(u_raw)
+                        return False
+
+                    matched = [u for u in alive_enemies if _matches_target(u)]
+                    if not matched:
+                        return (
+                            f"💨 {self.icon} **{self.name}** のスキル【{self.skill_name}】！\n"
+                            f"対象（{self.atk_target}）がいなくて不発に終わった……"
+                        )
+                    attack_target = random.choice(matched)
+                else:
+                    attack_target = target
+
+                if not attack_target:
+                    return f"💨 {self.icon} **{self.name}** のスキル【{self.skill_name}】！ 対象がいなくて不発に終わった……"
+
                 raw_dmg = int(current_atk * multiplier)
-                defense_val = getattr(target, "defense", 0)
+                defense_val = getattr(attack_target, "defense", 0)
                 dmg = max(1, raw_dmg - defense_val)
-                target.hp = max(0, target.hp - dmg)
+                attack_target.hp = max(0, attack_target.hp - dmg)
 
                 return (
                     f"{type_icon} {self.icon} **{self.name}** のスキル【{self.skill_name}】！\n"
-                    f"**{target.name}** にATKの **{multiplier:g}** 倍で **{dmg}** ダメージ！"
+                    f"**{attack_target.name}** にATKの **{multiplier:g}** 倍で **{dmg}** ダメージ！"
                 )
                 
             # 9. その他のデフォルトスキル
