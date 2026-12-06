@@ -398,6 +398,11 @@ ACHIEVEMENTS = {
         "desc": "イベント戦で Root Coral　を編成して　珊瑚くん(反転) を撃破する",
         "reward_rainbow": 1000,
     },
+    "kill_chiristmas": {
+        "title": "🎄 討伐という名のプレゼント開封",
+        "desc": "イベント戦で クリスマスプレゼント を撃破する",
+        "reward_rainbow": 1000,
+    },
     # 🎰 ギャンブル実績
     "win_gamble_1": {
         "title": "🔰 ギャンカスの一歩",
