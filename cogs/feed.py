@@ -25,6 +25,11 @@ EAT_ACHIEVEMENT_MAP = {
     "竜胆廉(ハロウィン)": "eat_HWrindouren",
     "Branch Coral": "eat_BC",
     "Root Coral": "eat_RC",
+    "ムクロ": "eat_mukuro",
+    "竜胆廉": "eat_rindouren",
+    "西谷": "eat_nisitani",
+    "青海亮": "eat_oumiryou",
+    "竹村しえら(クリスマス)": "eat_Csiera",
 }
 
 # --------------------------------------------------
