@@ -1053,6 +1053,11 @@ BEST_EQUIP_CHAR_MAP = {
     "竜胆廉(ハロウィン)": "equip_best_HWrindouren",
     "Branch Coral": "equip_best_BC",
     "Root Coral": "equip_best_RC",
+    "ムクロ": "equip_best_mukuro",
+    "竜胆廉": "equip_best_rindouren",
+    "西谷さん": "equip_best_nisitani",
+    "青海亮": "equip_best_oumiryou",
+    "竹村しえら(クリスマス)": "equip_best_Csiera",
 }
 
 
