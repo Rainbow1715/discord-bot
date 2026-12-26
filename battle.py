@@ -373,9 +373,9 @@ class Character:
         type_icon = "⚔️" if self.atk_type == "物理" else "🔮"
         current_atk = self.get_effective_atk()
 
-        if target and target.skill_type == "shield":
-            if random.randint(1, 100) <= target.skill_rate:
-                return f"⚔️ {self.icon} **{self.name}** の攻撃！ → ✨ **{target.name}** はスキル【{target.skill_name}】でひらりと攻撃を受け流した！（ダメージ: 0）"
+        if target_state and target_state.get("shield"):
+            target_state["shield"] = False
+            return f"⚔️ {self.icon} **{self.name}** の攻撃！ → 🛡️ **{target.name}** はスキル【{target.skill_name}】で攻撃を防ぎきった！（ダメージ: 0）"
 
         if self.should_use_skill(current_turn):
                 
@@ -490,14 +490,11 @@ class Character:
             elif not target:
                 return f"❓ {self.icon} **{self.name}** は攻撃しようとしたが、対象がいなかった！"
                 
-            # 🛡️ シールド（次の被弾を無効化 / ターン中ガード）
+            # 🛡️ シールド（次の被弾を1回無効化）
             elif self.skill_type == "shield":
                 if all_states and self in all_states:
                     all_states[self]["shield"] = True
                 return f"🛡️ {self.icon} **{self.name}** はスキル【{self.skill_name}】で守りを固めた！"
-                if target_state and target_state.get("shield"):
-                    target_state["shield"] = False
-                return f"⚔️ {self.icon} **{self.name}** の攻撃！ → 🛡️ **{target.name}** は【{target.skill_name}】で防ぎきった！（ダメージ: 0）"
                 
             # 4. 物理単体攻撃
             elif self.skill_type == "physical":
