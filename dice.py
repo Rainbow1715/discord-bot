@@ -249,12 +249,15 @@ class DiceCog(commands.Cog):
             
             has_aria = any("_aria:" in e for e in chosen_emojis)
             has_reo = any("_reo:" in e for e in chosen_emojis)
+            has_roi = any("_roi:" in e for e in chosen_emojis)
 
             await interaction.response.send_message(embed=embed)
 
+            from achievement import trigger_repeatable_achievement
             if has_aria and has_reo:
-                from achievement import trigger_repeatable_achievement
                 await trigger_repeatable_achievement(interaction, "dice_cp_aria_reo")
+            if has_aria and has_roi:
+                await trigger_repeatable_achievement(interaction, "dice_cp_aria_roi")
                 
             
         elif len(target_emojis) == 1:
