@@ -52,7 +52,7 @@ PICKUP_CHARACTERS = []
 PICKUP_BOOST_RATE = 0.60  # バースデーキャラ全体の排出補正率
 
 # 🆕 新キャラ実装・ピックアップ設定
-NEW_PICKUP_CHARACTERS = ["ムクロ", "竜胆廉", "西谷", ]
+NEW_PICKUP_CHARACTERS = ["ムクロ", "竜胆廉", "西谷", "竹村しえら(クリスマス)"]
 NEW_PICKUP_BOOST_RATE = 0.50
 
 # 🎰 ガチャ排出キャラクタープール（兼マスターデータ）
