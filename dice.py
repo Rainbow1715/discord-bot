@@ -246,7 +246,16 @@ class DiceCog(commands.Cog):
                 name=f"{interaction.user.display_name} のCPダイス結果",
                 icon_url=interaction.user.display_avatar.url
             )
+            
+            has_aria = any("_aria:" in e for e in chosen_emojis)
+            has_reo = any("_reo:" in e for e in chosen_emojis)
 
+            await interaction.response.send_message(embed=embed)
+
+            if has_aria and has_reo:
+                from achievement import trigger_repeatable_achievement
+                await trigger_repeatable_achievement(interaction, "dice_cp_aria_reo")
+                
             await interaction.response.send_message(embed=embed)
         elif len(target_emojis) == 1:
             await interaction.response.send_message(
