@@ -960,6 +960,68 @@ ACHIEVEMENTS = {
 
 LOG_CHANNEL_ID = 1547122457062940712
 
+REPEATABLE_ACHIEVEMENTS = {
+    "dice_cp_aria_reo": {
+        "title": "💫 レオアリおめでとう",
+        "desc": "dice_cp で aria と reo のペアを引く（何度でも達成可能）",
+        "reward_rainbow": 300,
+    },
+    "dice_cp_aria_roi": {
+        "title": "💫 ダイスくんはこっちがいいって",
+        "desc": "dice_cp で aria と roi のペアを引く（何度でも達成可能）",
+        "reward_rainbow": 300,
+    },
+}
+
+
+async def trigger_repeatable_achievement(
+    interaction: discord.Interaction, achievement_id: str
+):
+    u_id = interaction.user.id
+    u_data = user_data.get(u_id)
+    if not u_data:
+        return
+
+    ach = REPEATABLE_ACHIEVEMENTS.get(achievement_id)
+    if not ach:
+        return
+
+    counts = u_data.setdefault("repeatable_achievement_counts", {})
+    counts[achievement_id] = counts.get(achievement_id, 0) + 1
+    total_times = counts[achievement_id]
+
+    reward_rainbow = ach.get("reward_rainbow", 0)
+    items = u_data.setdefault("items", {})
+    items["虹の欠片"] = items.get("虹の欠片", 0) + reward_rainbow
+    save_data()
+
+    reward_str = f"💎 虹の欠片 {reward_rainbow}個" if reward_rainbow > 0 else "なし"
+    embed_user = discord.Embed(
+        title="🎉 リピート実績を達成しました！",
+        description=(
+            f"**{ach['title']}**（通算 {total_times} 回目）\n"
+            f"└ {ach['desc']}\n\n"
+            f"🎁 **獲得報酬**: {reward_str}"
+        ),
+        color=0xE67E22,
+    )
+
+    try:
+        if interaction.response.is_done():
+            await interaction.followup.send(embed=embed_user, ephemeral=True)
+        else:
+            await interaction.response.send_message(embed=embed_user, ephemeral=True)
+    except Exception as e:
+        print(f"本人へのリピート実績通知エラー: {e}")
+
+    try:
+        target_channel = interaction.client.get_channel(LOG_CHANNEL_ID)
+        if target_channel:
+            await target_channel.send(
+                f"{interaction.user.mention} が リピート実績【{ach['title']}】を達成しました！（通算 {total_times} 回目）"
+            )
+    except Exception as e:
+        print(f"ログチャンネルへのリピート実績通知エラー: {e}")
 
 # --------------------------------------------------
 # 🔓 実績解除・通知共通関数
