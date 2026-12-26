@@ -256,7 +256,7 @@ class DiceCog(commands.Cog):
                 from achievement import trigger_repeatable_achievement
                 await trigger_repeatable_achievement(interaction, "dice_cp_aria_reo")
                 
-            await interaction.response.send_message(embed=embed)
+            
         elif len(target_emojis) == 1:
             await interaction.response.send_message(
                 "⚠️ 選択したグループにキャラクターが1人しかいないため、ペアを組めません。", ephemeral=True
