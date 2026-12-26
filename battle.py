@@ -489,7 +489,16 @@ class Character:
             # --- ここから下は単体対象スキルなので、ターゲット不在なら中断 ---
             elif not target:
                 return f"❓ {self.icon} **{self.name}** は攻撃しようとしたが、対象がいなかった！"
-
+                
+            # 🛡️ シールド（次の被弾を無効化 / ターン中ガード）
+            elif self.skill_type == "shield":
+                if all_states and self in all_states:
+                    all_states[self]["shield"] = True
+                return f"🛡️ {self.icon} **{self.name}** はスキル【{self.skill_name}】で守りを固めた！"
+                if target_state and target_state.get("shield"):
+                    target_state["shield"] = False
+                return f"⚔️ {self.icon} **{self.name}** の攻撃！ → 🛡️ **{target.name}** は【{target.skill_name}】で防ぎきった！（ダメージ: 0）"
+                
             # 4. 物理単体攻撃
             elif self.skill_type == "physical":
                 base_dmg = int(self.skill_pow + (current_atk * 0.5))
@@ -901,7 +910,7 @@ async def execute_battle(interaction: discord.Interaction, is_event: bool = Fals
 
     turn = 1
     logs = []
-    states = {unit: {"stun": 0, "charm": 0} for unit in party + enemies}
+    states = {unit: {"stun": 0, "charm": 0, "shield": False} for unit in party + enemies}
 
     # ------------------ バトル進行ループ ------------------
     while any(e.hp > 0 for e in enemies) and any(p.hp > 0 for p in party):
